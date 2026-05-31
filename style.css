@@ -669,7 +669,7 @@ ul {
    Footer
 ========================================= */
 .footer {
-    background: var(--primary-blue);
+    background: var(--text-dark);
     color: white;
     padding: 80px 0 20px;
 }
@@ -814,3 +814,388 @@ ul {
     .footer-grid { grid-template-columns: 1fr; }
     .whatsapp-float { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 30px; }
 }
+
+/* =========================================
+   jsVectorMap Custom Styles
+========================================= */
+.jvm-tooltip {
+    background: rgba(30, 45, 59, 0.9) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+    color: #fff !important;
+    font-family: var(--font-body) !important;
+    padding: 8px 12px !important;
+    font-size: 0.85rem !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+    z-index: 2000 !important;
+}
+
+/* =========================================
+   Futuristic World Map Styling
+========================================= */
+
+/* Dark section styling */
+#global-reach {
+    background: #030712;
+    background-image: radial-gradient(circle at 50% 50%, #0c152c 0%, #030712 100%);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+#global-reach .section-header h2 {
+    color: #00f3ff;
+    text-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+}
+
+#global-reach .section-header p {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* 3D Perspective Map Wrapper */
+.map-perspective-wrapper {
+    perspective: 1200px;
+    width: 100%;
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.map-card.glass-card {
+    width: 100%;
+    height: 600px;
+    background: rgba(6, 11, 25, 0.65);
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(0, 243, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: relative;
+    border-radius: 20px;
+    padding: 0;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.map-card.glass-card:hover {
+    border-color: rgba(0, 243, 255, 0.4);
+    box-shadow: 0 25px 60px rgba(0, 243, 255, 0.15), inset 0 0 40px rgba(0, 243, 255, 0.08);
+}
+
+/* Canvas background for particles */
+#map-particles-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* D3 SVG Map Container */
+#futuristic-map-svg-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    overflow: hidden;
+    cursor: grab;
+}
+
+#futuristic-map-svg-container:active {
+    cursor: grabbing;
+}
+
+#futuristic-map-svg-container svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Map Country Paths */
+.map-country {
+    fill: #0c1836;
+    stroke: rgba(0, 243, 255, 0.15);
+    stroke-width: 0.8px;
+    transition: fill 0.3s ease, stroke 0.3s ease;
+    cursor: pointer;
+}
+
+.map-country:hover {
+    fill: rgba(0, 243, 255, 0.25);
+    stroke: #00f3ff;
+    filter: drop-shadow(0 0 8px rgba(0, 243, 255, 0.5));
+}
+
+.map-country.highlighted {
+    fill: rgba(0, 243, 255, 0.3);
+    stroke: #00f3ff;
+    filter: drop-shadow(0 0 12px rgba(0, 243, 255, 0.6));
+}
+
+/* Connection Arcs */
+.connection-arc-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.04);
+    stroke-width: 1px;
+}
+
+.connection-arc {
+    fill: none;
+    stroke: url(#arcGradient);
+    stroke-width: 1.5px;
+    stroke-linecap: round;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.connection-flow {
+    fill: none;
+    stroke: #00f3ff;
+    stroke-width: 2px;
+    stroke-linecap: round;
+    stroke-dasharray: 8 100;
+    animation: flowPulse 3s linear infinite;
+}
+
+@keyframes flowPulse {
+    0% {
+        stroke-dashoffset: 108;
+    }
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Pulse Hub Markers */
+.hub-marker-outer {
+    fill: rgba(0, 243, 255, 0.2);
+    stroke: #00f3ff;
+    stroke-width: 1px;
+    transform-origin: center;
+    animation: hubPulse 2s infinite ease-out;
+}
+
+.hub-marker-inner {
+    fill: #00f3ff;
+    stroke: #ffffff;
+    stroke-width: 1px;
+    box-shadow: 0 0 10px #00f3ff;
+    cursor: pointer;
+}
+
+@keyframes hubPulse {
+    0% {
+        transform: scale(0.6);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2.2);
+        opacity: 0;
+    }
+}
+
+/* Country Text Labels */
+.map-label {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 500;
+    fill: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 4px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+    text-anchor: middle;
+}
+
+/* Overlay Stats Widget */
+.map-overlay-info {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    display: flex;
+    gap: 15px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.overlay-stat {
+    background: rgba(6, 11, 25, 0.8);
+    border: 1px solid rgba(0, 243, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 10px 18px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    pointer-events: auto;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.overlay-stat:hover {
+    transform: translateY(-2px);
+    border-color: rgba(0, 243, 255, 0.4);
+}
+
+.overlay-stat .stat-num {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #00f3ff;
+    line-height: 1.1;
+}
+
+.overlay-stat .stat-lbl {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Interactive Instructions Overlay */
+.map-instructions {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(6, 11, 25, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.65);
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.map-instructions i {
+    color: #00f3ff;
+}
+
+/* Tooltip Styling */
+.futuristic-tooltip {
+    position: absolute;
+    background: rgba(5, 10, 20, 0.95);
+    border: 1px solid #00f3ff;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 243, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 12px;
+    color: #fff;
+    padding: 16px 20px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    max-width: 280px;
+    z-index: 1000;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    transform: translate(-50%, -120%);
+}
+
+.tooltip-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+}
+
+.tooltip-title {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #00f3ff;
+}
+
+.tooltip-city {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tooltip-body {
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.tooltip-footer {
+    display: flex;
+    justify-content: flex-start;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 0.75rem;
+    color: #00f3ff;
+}
+
+/* Pulse animation for redirect icon in about-globe-replacement */
+@keyframes pulseIcon {
+    from {
+        transform: scale(1);
+        text-shadow: 0 0 10px rgba(112, 197, 232, 0.2);
+    }
+    to {
+        transform: scale(1.15);
+        text-shadow: 0 0 25px rgba(112, 197, 232, 0.7);
+    }
+}
+
+/* Map Card 3D Depth Inner Layer */
+.map-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 30%, rgba(3, 7, 18, 0.8) 100%);
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Responsiveness for Map Page */
+@media (max-width: 992px) {
+    .map-card.glass-card {
+        height: 500px;
+    }
+    .overlay-stat {
+        padding: 8px 12px;
+    }
+    .overlay-stat .stat-num {
+        font-size: 1.1rem;
+    }
+    .overlay-stat .stat-lbl {
+        font-size: 0.6rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .map-card.glass-card {
+        height: 400px;
+    }
+    .map-overlay-info {
+        top: 15px;
+        left: 15px;
+        gap: 8px;
+    }
+    .overlay-stat {
+        padding: 6px 10px;
+    }
+    .overlay-stat .stat-num {
+        font-size: 0.95rem;
+    }
+    .map-instructions {
+        display: none;
+    }
+}
+
